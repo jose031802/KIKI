@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día de la Novia, Kiki</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Pacifico&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 25%, #ff9a9e 50%, #fecfef 75%, #ffecd2 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            background-attachment: fixed;
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .flowers-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatFlower 15s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatFlower {
+            0%, 100% {
+                opacity: 0;
+                transform: translateY(110vh) rotate(0deg) scale(0.5);
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-10vh) rotate(720deg) scale(1.2);
+            }
+        }
+
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            animation: cardAppear 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            animation: sparkleRotate 20s linear infinite;
+        }
+
+        @keyframes sparkleRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .bouquet {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: bouquetBounce 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes bouquetBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(-5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .main-title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2rem, 6vw, 3rem);
+            background: linear-gradient(45deg, #ff6b9d, #c471ed, #ff6b9d);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGradient 4s ease infinite;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes titleGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff6b9d;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .message p {
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            color: #ff6b9d;
+            font-weight: 600;
+        }
+
+        .fun-facts {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(196, 113, 237, 0.1));
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border: 2px dashed rgba(255, 107, 157, 0.3);
+        }
+
+        .fun-facts-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #c471ed;
+            margin-bottom: 1rem;
+        }
+
+        .fun-fact {
+            font-size: 1.1rem;
+            color: #666;
+            margin: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .emoji {
+            font-size: 1.5rem;
+        }
+
+        .closing {
+            font-size: 1.1rem;
+            color: #666;
+            font-style: italic;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid rgba(255, 107, 157, 0.2);
+            transition: all 0.5s ease;
+        }
+
+        .closing.hidden {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        .question-section {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.2), rgba(255, 192, 203, 0.2));
+            border-radius: 20px;
+            border: 2px solid rgba(255, 107, 157, 0.3);
+            transition: all 0.5s ease;
+            position: relative;
+            min-height: 250px;
+        }
+
+        .question-section.hidden {
+            display: none;
+            opacity: 0;
+        }
+
+        .question-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff6b9d;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 80px;
+        }
+
+        .answer-btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            min-width: 140px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #a8e6cf, #88d8a3);
+            color: #2d5f3f;
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(168, 230, 207, 0.5);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #ffb3ba, #ff8a95);
+            color: #8b2635;
+        }
+
+        .no-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(255, 179, 186, 0.5);
+        }
+
+        .no-btn.moving {
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+
+        .response-section {
+            margin: 2rem 0;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            animation: responseAppear 0.8s ease-out;
+        }
+
+        @keyframes responseAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .response-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .response-emoji {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: emojiPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes emojiPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .sparkles {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: sparkle 3s ease-in-out infinite;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5) rotate(180deg);
+            }
+        }
+
+        .hearts {
+            position: absolute;
+            font-size: 1.2rem;
+            color: rgba(255, 107, 157, 0.6);
+            animation: floatHeart 6s ease-in-out infinite;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+            10%, 90% {
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-100px) scale(1.2);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .bouquet {
+                font-size: 4rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flowers-background" id="flowersBackground"></div>
+
+    <div class="main-container">
+        <div class="card-container">
+            <div class="content">
+                <div class="bouquet">💐</div>
+                
+                <h1 class="main-title">Feliz Día de la Novia</h1>
+                <h2 class="name">Kiki</h2>
+                
+                <div class="message">
+                    <p>
+                        Hey! Solo quería aprovechar este día para desearte algo bonito. 
+                        Aunque no nos conocemos mucho aún, me pareció buena idea 
+                        <span class="highlight">darte un pequeño detalle</span> y desearte que tengas un día increíble.
+                    </p>
+                    
+                    <p>
+                        El Día de la Novia es para celebrar a las personas especiales, 
+                        y definitivamente mereces que te recuerden en este día ✨
+                    </p>
+                </div>
+
+                <div class="fun-facts">
+                    <div class="fun-facts-title">🌸 Que tengas un día lleno de: 🌸</div>
+                    <div class="fun-fact">
+                        <span class="emoji">😊</span>
+                        <span>Sonrisas y buenos momentos</span>
+                    </div>
+                    <div class="fun-fact">
+                        <span class="emoji">✨</span>
+                        <span>Cosas lindas e inesperadas</span>
+                    </div>
+                    <div class="fun-fact">
+                        <span class="emoji">🎵</span>
+                        <span>Tu música favorita</span>
+                    </div>
+                    <div class="fun-fact">
+                        <span class="emoji">☕</span>
+                        <span>Tu bebida preferida</span>
+                    </div>
+                    <div class="fun-fact">
+                        <span class="emoji">💫</span>
+                        <span>Buena vibra y energía positiva</span>
+                    </div>
+                </div>
+
+                <div class="message">
+                    <p style="margin-top: 1rem;">
+                        <strong>PD:</strong> Espero que me perdones por no escuchar el audio de anoche 🙈
+                        <br>
+                        Dijiste que apenas me dijiste "mi amor" ya te olvidé y no es así para nada...
+                        <span class="highlight">ese "mi amor" estuvo uffff 🔥</span>
+                        <br>
+                        Tal vez sea una bobería pero me gustó bastante.
+                    </p>
+                </div>
+
+                <div class="question-section" id="questionSection">
+                    <div class="question-title">¿Me perdonas? 🥺</div>
+                    <div class="question-buttons">
+                        <button class="answer-btn yes-btn" onclick="answerYes()">Sí ✨</button>
+                        <button class="answer-btn no-btn" id="noBtn" onmouseover="moveNoButton()" onclick="tryClickNo(event)">No 😤</button>
+                    </div>
+                </div>
+
+                <div class="response-section" id="responseSection" style="display: none;"></div>
+
+                <div class="closing" id="closingMessage">
+                    Que pases un día genial 🌺<br>
+                    ¡Disfrútalo!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear flores flotantes
+        function createFlower() {
+            const flowers = ['🌸', '🌺', '🌼', '🌻', '🌷', '🏵️', '💐', '🌹'];
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDelay = Math.random() * 3 + 's';
+            flower.style.animationDuration = (Math.random() * 5 + 12) + 's';
+            document.getElementById('flowersBackground').appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, 18000);
+        }
+
+        // Crear destellos
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkles');
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 4000);
+        }
+
+        // Crear corazones flotantes
+        function createHeart() {
+            const hearts = ['💕', '💖', '💗', '💝'];
+            const heart = document.createElement('div');
+            heart.classList.add('hearts');
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 50 + 50 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Mover el botón NO dentro del contenedor
+        let noButtonMoves = 0;
+        
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.getElementById('questionSection');
+            
+            // Obtener dimensiones del contenedor y del botón
+            const containerRect = container.getBoundingClientRect();
+            const btnWidth = 140;
+            const btnHeight = 60;
+            
+            // Calcular posiciones aleatorias dentro del contenedor
+            const maxX = containerRect.width - btnWidth - 40; // 40 es el padding
+            const maxY = containerRect.height - btnHeight - 40;
+            
+            const randomX = Math.floor(Math.random() * maxX) + 20;
+            const randomY = Math.floor(Math.random() * maxY) + 20;
+            
+            noBtn.classList.add('moving');
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            noButtonMoves++;
+            
+            // Después de varios intentos, cambiar el texto del botón
+            if (noButtonMoves === 3) {
+                noBtn.innerHTML = 'No seas mala 😢';
+            } else if (noButtonMoves === 5) {
+                noBtn.innerHTML = 'Ya dale que sí 🥺';
+            } else if (noButtonMoves === 7) {
+                noBtn.innerHTML = 'Porfa porfa 🙏';
+            } else if (noButtonMoves === 10) {
+                noBtn.innerHTML = 'Dale SÍ ya 😭';
+            }
+        }
+        
+        function tryClickNo(event) {
+            event.preventDefault();
+            moveNoButton();
+        }
+
+        // Respuesta SI
+        function answerYes() {
+            const questionSection = document.getElementById('questionSection');
+            const responseSection = document.getElementById('responseSection');
+            const closingMessage = document.getElementById('closingMessage');
+            
+            questionSection.classList.add('hidden');
+            closingMessage.classList.add('hidden');
+            
+            setTimeout(() => {
+                responseSection.style.display = 'block';
+                responseSection.innerHTML = `
+                    <div class="response-emoji">😊💕</div>
+                    <div class="response-text">
+                        <strong style="color: #ff6b9d;">¡Gracias mi amor! 💖</strong>
+                        <br><br>
+                        😘
+                    </div>
+                `;
+                
+                // Crear explosión de corazones
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => createHeart(), i * 100);
+                }
+            }, 300);
+        }
+
+        // Respuesta NO
+        function answerNo() {
+            const questionSection = document.getElementById('questionSection');
+            const responseSection = document.getElementById('responseSection');
+            const closingMessage = document.getElementById('closingMessage');
+            
+            questionSection.classList.add('hidden');
+            closingMessage.classList.add('hidden');
+            
+            setTimeout(() => {
+                responseSection.style.display = 'block';
+                responseSection.innerHTML = `
+                    <div class="response-emoji">😅💪</div>
+                    <div class="response-text">
+                        Entendido... me esforzaré por ganarme tu perdón (y de paso tu corazón 👀)
+                        <br><br>
+                        <span style="color: #666; font-size: 1rem; font-style: italic;">
+                            Prometo ser mejor 🌟
+                        </span>
+                    </div>
+                `;
+                
+                // Crear flores de disculpa
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(() => createFlower(), i * 150);
+                }
+            }, 300);
+        }
+
+        // Iniciar efectos
+        setInterval(createFlower, 2000);
+        setInterval(createSparkle, 800);
+        setInterval(createHeart, 3000);
+
+        // Efectos iniciales
+        for (let i = 0; i < 8; i++) {
+            setTimeout(createFlower, i * 500);
+        }
+
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createSparkle, i * 300);
+        }
+
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createHeart, i * 600);
+        }
+    </script>
+</body>
+</html>
